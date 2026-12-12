@@ -1,0 +1,6 @@
+{
+  "name": "Forever Magnet",
+  "version": "0.1.0",
+  "description": "Publish verified Solana archives and share IQ-backed torrents.",
+  "entry": "index.html"
+}

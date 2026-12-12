@@ -1,0 +1,103 @@
+.commandbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--label-ink);
+  font-weight: bold;
+  text-decoration: none;
+}
+.commandbar-ship { flex: none; object-fit: cover; object-position: top; }
+.commandbar-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .3em .8em; }
+.commandbar-wallet { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .5em; }
+.commandbar-wallet span { font-family: var(--mono); }
+.wallet-disconnect:enabled { color: #9b2924; }
+.wallet-feedback { grid-column: 1 / -1; margin: 0; text-align: center; }
+.commandbar-menu { position: relative; }
+.commandbar-tools button[aria-expanded="true"] { color: var(--ink); }
+
+.commandbar-popup {
+  position: absolute;
+  z-index: 4;
+  top: 100%;
+  inset-inline-end: 0;
+  display: grid;
+  width: max-content;
+  min-width: min(172px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  padding: 2px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.commandbar-popup[hidden] { display: none; }
+.commandbar-popup :is(button, a) {
+  display: flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 3px 10px;
+  border: 1px solid transparent;
+  color: var(--accent);
+  background: transparent;
+  text-align: left;
+  text-decoration: none;
+  white-space: normal;
+}
+.commandbar-popup :is(button, a):is(:hover, :focus-visible) {
+  border-color: var(--line);
+  background: var(--selection);
+}
+
+.commandbar-dialog {
+  width: min(450px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  padding: 0;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.commandbar-dialog::backdrop { background: #23232372; }
+.commandbar-dialog-title { padding: 7px 10px; background: var(--table-head); }
+.commandbar-dialog-title h2 { font-size: 1.2em; letter-spacing: .07em; }
+.commandbar-dialog-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px; }
+.commandbar-dialog-brand { display: flex; align-items: center; gap: 9px; }
+.commandbar-dialog-brand strong { display: block; font-size: 1.3em; }
+.commandbar-dialog-brand span { display: block; color: var(--muted); }
+
+.commandbar-dialog-body code { font-family: var(--mono); font-size: .96em; }
+.commandbar-dialog-body button,
+.commandbar-source-links a {
+  min-height: 28px;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  background: var(--bevel);
+}
+.commandbar-dialog-body button:hover,
+.commandbar-source-links a:hover { background: var(--selection); }
+.commandbar-dialog-body button[aria-disabled="true"] { color: var(--muted); cursor: default; }
+.commandbar-source,
+.commandbar-donation { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; padding: 8px; border: 1px solid var(--line); background: var(--surface); }
+.commandbar-source-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
+.commandbar-source-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.commandbar-source-links svg { flex: none; }
+.commandbar-donation > div { display: flex; gap: 5px; }
+.commandbar-donation input { flex: 1; min-width: 0; padding: 4px 6px; font: 11px var(--mono); }
+.commandbar-donation button { flex: none; }
+.commandbar-dialog-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.commandbar-dialog-actions button { flex: none; }
+.wallet-picker-list { display: grid; gap: 6px; }
+.wallet-picker-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+}
+.wallet-picker-option img { flex: none; object-fit: contain; }
+.wallet-picker-option strong { margin-inline-end: auto; }
+.wallet-picker-option span { color: var(--muted); font-size: 11px; }

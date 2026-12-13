@@ -39,4 +39,6 @@ Report the archive signature, infohash and output path for a download, or the co
 
 ## Share with a BitTorrent client
 
-Use the original v1 infohash to look up an existing archive. For a supported public single-file archive with a web seed, open its browser archive link and choose **Links -> Save .torrent**. The browser can save the `.torrent` and, with separate approval for the additional write, publish its URL. A BitTorrent client with HTTP web-seed support fetches the payload from IQ Gateway. Web seeds above 512 KiB require a gateway that supports streamed payloads. Verify the gateway and network configuration before approving writes.
+Use the original v1 infohash to find an archive. On its page, choose **Download .torrent** to save the metadata and web seed without connecting a wallet. Choose **Get this torrent** to open the magnet. If metadata stalls, use the downloaded torrent instead. A reachable IQ Gateway can serve the file through HTTP even when ordinary seeders are offline.
+
+The production browser publishes larger files as verified chunks. The 512 KiB threshold applies to individual objects. Use `--streamed-web-seed` with the CLI for indexed archives. A compatible gateway serves v6 via `/site/<signature>/payload.bin`. Existing v7 media sessions use `/media/<sourceSig>`. Check the gateway’s actual range response and source availability before promising a download. A public single-file v1 conversion requires the complete file and preserves the original infohash.

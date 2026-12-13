@@ -2,7 +2,11 @@
 
 Permanent torrent and file archives on Solana via IQLabs IQ Code-In.
 
-Forever Magnet lets anyone upload SHA-256 verified files to Solana, browse and recover archives without a wallet, and share `magnet:?` links (via the built-in BitTorrent Forever Seeder) or `.torrent` files backed by IQ Gateway web seeds even with 0 other peers.
+Publish files to Solana and recover them without a wallet. The browser verifies the original SHA-256 digest and torrent pieces. New uploads above 512 KiB use an indexed tree of verified chunks. A compatible IQ Gateway can serve the bytes directly to a torrent client.
+
+Paste a public single-file BitTorrent v1 magnet or select a matching .torrent and file. The full file must be available before publication. The archive preserves the original infohash. Share the new link to add the gateway as a source. If a magnet is waiting for metadata, choose **Download .torrent** on the archive page. It includes the piece hashes and HTTP web seed.
+
+The production build enables `VITE_FM_STREAMED_WEB_SEEDS=1`. V6 uses `/site/<archive>/payload.bin` and verifies the optional gateway .torrent before including its tracker. V7 media sessions use `/media/<source>`. Browser storage, gateway availability, metadata size and network fees still apply.
 
 ## Links
 

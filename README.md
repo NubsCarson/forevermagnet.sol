@@ -1,5 +1,7 @@
 # Forever Magnet
 
+> **Canonical repository:** [github.com/NubsCarson/forever-magnet](https://github.com/NubsCarson/forever-magnet) is the full monorepo (Rust codec, CLI, specs, release docs). This repo is a standalone mirror of its `forevermagnet/web` app, synced with each live release of https://forevermagnet.sol.site/. Open issues and pull requests on the canonical repository.
+
 Permanent torrent and file archives on Solana via IQLabs IQ Code-In.
 
 Publish files to Solana and recover them without a wallet. The browser verifies the original SHA-256 digest and torrent pieces. New uploads above 512 KiB use an indexed tree of verified chunks. A compatible IQ Gateway can serve the bytes directly to a torrent client.
